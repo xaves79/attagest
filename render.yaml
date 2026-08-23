@@ -28,3 +28,14 @@ services:
         fromDatabase:
           name: attagest-db
           property: connectionString
+
+  - type: web
+    name: mendrulandia-saponification
+    runtime: image
+    image:
+      url: php:8.4-cli
+    buildCommand: |
+      apt-get update && apt-get install -y libsqlite3-dev \
+      && docker-php-ext-install pdo_sqlite
+    startCommand: |
+      php -S 0.0.0.0:10000 -t mendrulandia-saponification
